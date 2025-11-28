@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+/* Tailwind v4 Theme Configuration */
+@theme {
+  /* Custom colors - Cyber Red Theme */
+  --color-laser-red: #ff003c;
+  --color-dark-crimson: #590015;
+  --color-cyber-black: #050505;
+  --color-pure-black: #000000;
+  
+  /* Primary colors using HSL for shadcn compatibility */
+  --color-background: hsl(0 0% 0%);
+  --color-foreground: hsl(0 0% 100%);
+  
+  --color-card: hsl(0 0% 5%);
+  --color-card-foreground: hsl(0 0% 100%);
+  
+  --color-popover: hsl(0 0% 3%);
+  --color-popover-foreground: hsl(0 0% 100%);
+  
+  --color-primary: hsl(351 100% 50%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  
+  --color-secondary: hsl(351 100% 17%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  
+  --color-muted: hsl(0 0% 10%);
+  --color-muted-foreground: hsl(0 0% 60%);
+  
+  --color-accent: hsl(351 100% 50%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  
+  --color-border: hsl(351 100% 50%);
+  --color-input: hsl(0 0% 8%);
+  --color-ring: hsl(351 100% 50%);
+  
+  /* Custom fonts */
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-share-tech: 'Share Tech Mono', monospace;
+  
+  /* Border radius */
+  --radius: 0.25rem;
+}
+
+/* Base styles */
+* {
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+body {
+  background-color: var(--color-cyber-black);
+  color: white;
+  font-family: var(--font-rajdhani);
+  letter-spacing: 0.5px;
+}
+
+/* Custom scrollbar with red theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 0, 60, 0.3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 0, 60, 0.6);
+}
+
+/* Custom utility classes */
+@utility glow-red {
+  box-shadow: 
+    0 0 15px rgba(255, 49, 49, 0.5),
+    0 0 30px rgba(255, 49, 49, 0.3),
+    0 0 45px rgba(255, 49, 49, 0.2);
+}
+
+@utility glow-red-strong {
+  box-shadow: 
+    0 0 20px rgba(255, 49, 49, 0.6),
+    0 0 40px rgba(255, 49, 49, 0.4),
+    0 0 60px rgba(255, 49, 49, 0.3),
+    inset 0 0 25px rgba(255, 49, 49, 0.15);
+}
+
+@utility glow-red-input {
+  &:focus-within {
+    box-shadow: 
+      0 0 25px rgba(255, 49, 49, 0.7),
+      0 0 50px rgba(255, 49, 49, 0.5),
+      0 0 75px rgba(255, 49, 49, 0.4),
+      inset 0 0 30px rgba(255, 49, 49, 0.2);
+  }
+}
+
+@utility text-glow-red {
+  text-shadow: 
+    0 0 5px rgba(255, 49, 49, 0.8),
+    0 0 10px rgba(255, 49, 49, 0.6),
+    0 0 20px rgba(255, 49, 49, 0.4);
+}
+
+@utility text-glow-subtle {
+  text-shadow: 0 0 3px rgba(255, 49, 49, 0.3);
+}
+
+@utility glass-panel {
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@utility glass-dark {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+@utility corner-cut {
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+@utility font-header {
+  font-family: var(--font-orbitron);
+  letter-spacing: 1px;
+}
+
+@utility font-body {
+  font-family: var(--font-rajdhani);
+  letter-spacing: 0.5px;
+}
+
+@utility font-mono {
+  font-family: var(--font-share-tech);
+  letter-spacing: 0.5px;
+}
+
+/* Terminal cursor animation */
+.terminal-cursor::after {
+  content: '▊';
+  animation: blink 1s step-end infinite;
+  color: #ff003c;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Scanline animation */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Glitch effect for headers */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff003c;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 #590015;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(42px, 9999px, 44px, 0); }
+  5% { clip: rect(12px, 9999px, 59px, 0); }
+  10% { clip: rect(48px, 9999px, 29px, 0); }
+  15% { clip: rect(42px, 9999px, 73px, 0); }
+  20% { clip: rect(63px, 9999px, 27px, 0); }
+  25% { clip: rect(34px, 9999px, 55px, 0); }
+  30% { clip: rect(86px, 9999px, 73px, 0); }
+  35% { clip: rect(20px, 9999px, 20px, 0); }
+  40% { clip: rect(26px, 9999px, 60px, 0); }
+  45% { clip: rect(25px, 9999px, 66px, 0); }
+  50% { clip: rect(57px, 9999px, 98px, 0); }
+  55% { clip: rect(5px, 9999px, 46px, 0); }
+  60% { clip: rect(82px, 9999px, 31px, 0); }
+  65% { clip: rect(54px, 9999px, 27px, 0); }
+  70% { clip: rect(28px, 9999px, 99px, 0); }
+  75% { clip: rect(45px, 9999px, 69px, 0); }
+  80% { clip: rect(23px, 9999px, 85px, 0); }
+  85% { clip: rect(54px, 9999px, 84px, 0); }
+  90% { clip: rect(45px, 9999px, 47px, 0); }
+  95% { clip: rect(37px, 9999px, 20px, 0); }
+  100% { clip: rect(4px, 9999px, 91px, 0); }
+}
+
+/* HUD-style corner brackets */
+.hud-corners {
+  position: relative;
+}
+
+.hud-corners::before,
+.hud-corners::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 49, 49, 0.6);
+}
+
+.hud-corners::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hud-corners::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
